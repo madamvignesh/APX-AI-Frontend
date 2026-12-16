@@ -4,8 +4,12 @@ import { Mic, MicOff, Send, Volume2, VolumeX, Loader2, Bot } from 'lucide-react'
 import axios from 'axios';
 import { saveConversation } from '../lib/firebase';
 
-const BACKEND_URL = 'https://apx-ai-backend.onrender.com';
-// const BACKEND_URL = 'http://localhost:8000';
+const BACKEND_URL = (
+  process.env.REACT_APP_BACKEND_URL ||
+  (process.env.NODE_ENV === 'development'
+    ? 'http://localhost:8000'
+    : 'https://apx-ai-backend.onrender.com')
+).replace(/\\/+$/, '');
 const API = `${BACKEND_URL}/api`;
 
 const Chat = () => {
@@ -109,6 +113,9 @@ const Chat = () => {
       const { data } = await axios.post(`${API}/chat`, {
         message: textToSend,
         conversation_id: conversationId,
+      }, {
+        timeout: 45000,
+        headers: { 'Content-Type': 'application/json' },
       });
 
       const aiMessage = { role: 'assistant', content: data.response || 'Please call emergency services.' };
