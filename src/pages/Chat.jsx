@@ -9,7 +9,7 @@ const BACKEND_URL = (
   (process.env.NODE_ENV === 'development'
     ? 'http://localhost:8000'
     : 'https://apx-ai-backend.onrender.com')
-).replace(/\\/+$/, '');
+).replace(/\/+$/, '');/, '');
 const API = `${BACKEND_URL}/api`;
 
 const Chat = () => {
